@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تعديل Monkey D. Luffy 🔵</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a6fff;
+    --blue-glow: #4da6ff;
+    --dark: #050d1a;
+    --darker: #030810;
+    --gold: #ffd140;
+    --white: #eaf4ff;
+    --red: #ff3355;
+    --green: #00e5a0;
+    --panel: rgba(10, 30, 70, 0.85);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--darker);
+    font-family: 'Tajawal', sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26,111,255,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(26,111,255,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 30% at 80% 60%, rgba(255,209,64,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Grid lines */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(26,111,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,111,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 44px;
+    position: relative;
+  }
+
+  .version-tag {
+    display: inline-block;
+    background: rgba(26,111,255,0.15);
+    border: 1px solid rgba(26,111,255,0.4);
+    color: var(--blue-glow);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    animation: pulse-border 2.5s infinite;
+  }
+
+  @keyframes pulse-border {
+    0%, 100% { border-color: rgba(26,111,255,0.4); box-shadow: 0 0 0 0 rgba(26,111,255,0); }
+    50% { border-color: rgba(77,166,255,0.8); box-shadow: 0 0 16px 2px rgba(26,111,255,0.18); }
+  }
+
+  .character-name {
+    font-size: clamp(28px, 7vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #fff 0%, var(--blue-glow) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    margin-bottom: 8px;
+    animation: shimmer 4s ease-in-out infinite;
+    background-size: 200% 200%;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .character-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(90deg, rgba(26,111,255,0.3), rgba(26,111,255,0.1));
+    border-right: 3px solid var(--blue);
+    padding: 6px 16px 6px 12px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue-glow);
+    margin-top: 6px;
+  }
+
+  .circle-icon {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 8px 2px var(--blue);
+    animation: glow-dot 1.5s ease-in-out infinite;
+  }
+
+  @keyframes glow-dot {
+    0%, 100% { box-shadow: 0 0 6px 2px rgba(26,111,255,0.7); }
+    50% { box-shadow: 0 0 14px 4px rgba(26,111,255,1); }
+  }
+
+  /* Before/After banner */
+  .ba-banner {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 36px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(26,111,255,0.2);
+  }
+
+  .ba-side {
+    flex: 1;
+    padding: 16px 20px;
+    text-align: center;
+  }
+
+  .ba-before {
+    background: rgba(255,51,85,0.08);
+    border-left: 3px solid var(--red);
+  }
+
+  .ba-after {
+    background: rgba(0,229,160,0.07);
+    border-right: 3px solid var(--green);
+  }
+
+  .ba-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 6px;
+  }
+
+  .ba-before .ba-label { color: var(--red); }
+  .ba-after .ba-label { color: var(--green); }
+
+  .ba-desc {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .ba-before .ba-desc { color: #ffaab8; }
+  .ba-after .ba-desc { color: #a0ffe0; }
+
+  /* Cards */
+  .cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid rgba(26,111,255,0.18);
+    border-radius: 14px;
+    padding: 22px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .card:hover {
+    transform: translateY(-2px) scale(1.005);
+    border-color: rgba(77,166,255,0.5);
+    box-shadow: 0 8px 32px rgba(26,111,255,0.12);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 160px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue));
+    border-radius: 0 14px 0 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.13s; }
+  .card:nth-child(3) { animation-delay: 0.21s; }
+  .card:nth-child(4) { animation-delay: 0.29s; }
+  .card:nth-child(5) { animation-delay: 0.37s; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .card-num {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: rgba(26,111,255,0.18);
+    border: 1.5px solid rgba(26,111,255,0.5);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--blue-glow);
+    flex-shrink: 0;
+    box-shadow: 0 0 12px rgba(26,111,255,0.2);
+  }
+
+  .card-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #fff;
+    flex: 1;
+  }
+
+  .card-title span {
+    color: var(--blue-glow);
+  }
+
+  .card-body {
+    font-size: 14px;
+    color: rgba(234,244,255,0.75);
+    line-height: 1.8;
+    padding-right: 48px;
+  }
+
+  .tag {
+    display: inline-block;
+    background: rgba(26,111,255,0.15);
+    border: 1px solid rgba(26,111,255,0.3);
+    color: var(--blue-glow);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin: 3px 2px;
+  }
+
+  .tag.gold {
+    background: rgba(255,209,64,0.1);
+    border-color: rgba(255,209,64,0.3);
+    color: var(--gold);
+  }
+
+  .tag.green {
+    background: rgba(0,229,160,0.1);
+    border-color: rgba(0,229,160,0.3);
+    color: var(--green);
+  }
+
+  .highlight-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  /* Summary */
+  .summary-box {
+    background: linear-gradient(135deg, rgba(26,111,255,0.12), rgba(10,30,70,0.9));
+    border: 1.5px solid rgba(26,111,255,0.35);
+    border-radius: 16px;
+    padding: 28px 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .summary-box::before {
+    content: '✅';
+    position: absolute;
+    top: -10px; left: -10px;
+    font-size: 80px;
+    opacity: 0.05;
+  }
+
+  .summary-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 480px) {
+    .summary-grid { grid-template-columns: 1fr; }
+    .ba-banner { flex-direction: column; }
+  }
+
+  .sum-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(26,111,255,0.08);
+    border-radius: 10px;
+    padding: 10px 14px;
+    border: 1px solid rgba(26,111,255,0.15);
+  }
+
+  .sum-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    flex-shrink: 0;
+  }
+
+  .sum-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(234,244,255,0.9);
+  }
+
+  .final-verdict {
+    text-align: center;
+    background: rgba(0,229,160,0.07);
+    border: 1px solid rgba(0,229,160,0.2);
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+    line-height: 1.6;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(26,111,255,0.3), transparent);
+    margin: 10px 0 32px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(77,166,255,0.5);
+    text-align: center;
+    margin-bottom: 18px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="version-tag">PATCH NOTES • BUFF UPDATE</div>
+    <div class="character-name">Monkey D. Luffy</div>
+    <div class="character-type">
+      <span class="circle-icon"></span>
+      Blue Attacker
+    </div>
+  </div>
+
+  <!-- Before / After -->
+  <div class="ba-banner">
+    <div class="ba-side ba-before">
+      <div class="ba-label">قبل التعديل</div>
+      <div class="ba-desc">ضعيف · قابل للطرد بسرعة · سهل الإيقاف</div>
+    </div>
+    <div class="ba-side ba-after">
+      <div class="ba-label">بعد التعديل</div>
+      <div class="ba-desc">صامد · مهارات أسرع · مقاوم للحالات</div>
+    </div>
+  </div>
+
+  <div class="section-label">تفاصيل التعديلات</div>
+
+  <!-- Cards -->
+  <div class="cards-grid">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-num">1</div>
+        <div class="card-icon">🛡️</div>
+        <div class="card-title">مقاومة الضرر <span>(Damage Reduction)</span></div>
+      </div>
+      <div class="card-body">
+        لوفي الأزرق يتلقى ضرر أقل بكثير من هجمات الخصوم.
+        <div class="highlight-row">
+          <span class="tag">الضربات العادية</span>
+          <span class="tag">مهارات الخصم</span>
+        </div>
+        النتيجة: يصمد أكثر في الماتش وما يطيح بسهولة.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-num">2</div>
+        <div class="card-icon">⚡</div>
+        <div class="card-title">استرجاع المهارات <span>(Skill Recovery on Hit)</span></div>
+      </div>
+      <div class="card-body">
+        أي Skill يرجع أسرع بعد ما يتأثر بضربة، مما يعطيه القدرة على الضغط المستمر.
+        <div class="highlight-row">
+          <span class="tag gold">Skill 2 أسرع</span>
+          <span class="tag gold">ضغط متواصل</span>
+        </div>
+        مثال: Skill 2 يقدر يستعمله مرة ثانية بسرعة أكبر.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-num">3</div>
+        <div class="card-icon">🧊</div>
+        <div class="card-title">تقليل تأثير الحالات <span>(Status Effects)</span></div>
+      </div>
+      <div class="card-body">
+        أصبح أقل تأثراً بالحالات السلبية:
+        <div class="highlight-row">
+          <span class="tag">Freeze</span>
+          <span class="tag">Stun</span>
+          <span class="tag">Knockback</span>
+          <span class="tag">Stagger</span>
+        </div>
+        مهما حاول الخصم يوقفه، لوفي يكمل القتال بلا مشاكل.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-num">4</div>
+        <div class="card-icon">💥</div>
+        <div class="card-title">صمود ضد مهارات قوية <span>(Meta Resistance)</span></div>
+      </div>
+      <div class="card-body">
+        مهارات شخصيات Meta مثل Kizaru ما بقاش تأثر عليه كما قبل.
+        <div class="highlight-row">
+          <span class="tag green">مقاوم للـ Meta</span>
+          <span class="tag green">يواجه أقوى الشخصيات</span>
+        </div>
+        يقدر يواجه أقوى الشخصيات لفترة أطول بدون مشاكل.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-num">5</div>
+        <div class="card-icon">🎮</div>
+        <div class="card-title">Gameplay <span>/ تحكم أفضل</span></div>
+      </div>
+      <div class="card-body">
+        تجربة اللعب تحسنت بشكل كامل:
+        <div class="highlight-row">
+          <span class="tag">سلاسة الحركة</span>
+          <span class="tag">Combo أسهل</span>
+          <span class="tag">استجابة أسرع</span>
+          <span class="tag">انتقال سلس</span>
+        </div>
+        الانتقال بين الضربات أصبح سلس والأوامر أسرع استجابة.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Summary -->
+  <div class="summary-box">
+    <div class="summary-title">✅ خلاصة التعديل</div>
+    <div class="summary-grid">
+      <div class="sum-item"><div class="sum-dot"></div><div class="sum-text">مقاومة أفضل للضرر</div></div>
+      <div class="sum-item"><div class="sum-dot"></div><div class="sum-text">Skills أسرع بعد الضربات</div></div>
+      <div class="sum-item"><div class="sum-dot"></div><div class="sum-text">أقل تأثراً بالحالات السلبية</div></div>
+      <div class="sum-item"><div class="sum-dot"></div><div class="sum-text">صمود ضد Meta Tier</div></div>
+      <div class="sum-item"><div class="sum-dot"></div><div class="sum-text">تحكم وـ Gameplay أفضل</div></div>
+      <div class="sum-item"><div class="sum-dot"></div><div class="sum-text">منافس قوي بدون Over-Power</div></div>
+    </div>
+    <div class="final-verdict">
+      شخصية قوية ومنافسة في المعارك — دون أن تكون أعلى Meta Tier 🔵⚡
+    </div>
+  </div>
+
+</div>
+</body>
+  </html>
